@@ -29,7 +29,7 @@ Therefore, we&rsquo;ll deploy only one load balancer.</p><p>Create your Ansible 
 </span></span></span><span class=line><span class=cl><span class=nt>all</span><span class=p>:</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>hosts</span><span class=p>:</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>lb</span><span class=p>:</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>ansible_host</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.2</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>ansible_host</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.2</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>ansible_user</span><span class=p>:</span><span class=w> </span><span class=l>cloud-user</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>ansible_become</span><span class=p>:</span><span class=w> </span><span class=kc>true</span><span class=w>
 </span></span></span></code></pre></div><p><code>192.168.11.2</code> is the IP address of the load balancer.</p><p>Create the Ansible <code>playbook.yaml</code> file:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-yaml data-lang=yaml><span class=line><span class=cl><span class=nn>---</span><span class=w>
@@ -45,12 +45,12 @@ Therefore, we&rsquo;ll deploy only one load balancer.</p><p>Create your Ansible 
 </span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>lb</span><span class=p>:</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>bgp_asn</span><span class=p>:</span><span class=w> </span><span class=m>64998</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>bgp_neighbors</span><span class=p>:</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.1</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.1</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>password</span><span class=p>:</span><span class=w> </span><span class=l>f00barZ</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>services</span><span class=p>:</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>api</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>vips</span><span class=p>:</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=m>192.168.100.240</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=l>192.168.100.240</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>min_backends</span><span class=p>:</span><span class=w> </span><span class=m>1</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>healthcheck</span><span class=p>:</span><span class=w> </span><span class=s2>&#34;httpchk GET /readyz HTTP/1.0&#34;</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>balance</span><span class=p>:</span><span class=w> </span><span class=l>roundrobin</span><span class=w>
@@ -60,30 +60,30 @@ Therefore, we&rsquo;ll deploy only one load balancer.</p><p>Create your Ansible 
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>backend_port</span><span class=p>:</span><span class=w> </span><span class=m>6443</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>backend_hosts</span><span class=p>:</span><span class=w> </span><span class=cp>&amp;lb_hosts</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>rack1-10</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.10</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.10</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>rack1-11</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.11</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.11</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>rack1-12</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.12</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.12</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>rack1-13</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.13</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.13</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>rack1-14</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.14</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.14</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>rack1-15</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.15</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.15</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>rack1-16</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.16</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.16</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>rack1-17</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.17</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.17</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>rack1-18</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.18</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.18</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>rack1-19</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.19</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.19</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>rack1-20</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.20</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>ip</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.20</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>ingress_http</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>vips</span><span class=p>:</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=m>192.168.100.250</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=l>192.168.100.250</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>min_backends</span><span class=p>:</span><span class=w> </span><span class=m>1</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>healthcheck</span><span class=p>:</span><span class=w> </span><span class=s2>&#34;httpchk GET /healthz/ready HTTP/1.0&#34;</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>frontend_port</span><span class=p>:</span><span class=w> </span><span class=m>80</span><span class=w>
@@ -94,7 +94,7 @@ Therefore, we&rsquo;ll deploy only one load balancer.</p><p>Create your Ansible 
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>backend_hosts</span><span class=p>:</span><span class=w> </span><span class=cp>*lb_hosts</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>ingress_https</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>vips</span><span class=p>:</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=m>192.168.100.250</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=l>192.168.100.250</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>min_backends</span><span class=p>:</span><span class=w> </span><span class=m>1</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>healthcheck</span><span class=p>:</span><span class=w> </span><span class=s2>&#34;httpchk GET /healthz/ready HTTP/1.0&#34;</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>frontend_port</span><span class=p>:</span><span class=w> </span><span class=m>443</span><span class=w>
@@ -105,7 +105,7 @@ Therefore, we&rsquo;ll deploy only one load balancer.</p><p>Create your Ansible 
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>backend_hosts</span><span class=p>:</span><span class=w> </span><span class=cp>*lb_hosts</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>mcs</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>vips</span><span class=p>:</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=m>192.168.100.240</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span>- <span class=l>192.168.100.240</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>min_backends</span><span class=p>:</span><span class=w> </span><span class=m>1</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>frontend_port</span><span class=p>:</span><span class=w> </span><span class=m>22623</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>haproxy_monitor_port</span><span class=p>:</span><span class=w> </span><span class=m>8084</span><span class=w>
@@ -134,19 +134,19 @@ Therefore, we&rsquo;ll deploy only one load balancer.</p><p>Create your Ansible 
 </span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>mycluster</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=nt>networking</span><span class=p>:</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>clusterNetwork</span><span class=p>:</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>  </span>- <span class=nt>cidr</span><span class=p>:</span><span class=w> </span><span class=m>10.128.0.0</span><span class=l>/14</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span>- <span class=nt>cidr</span><span class=p>:</span><span class=w> </span><span class=l>10.128.0.0/14</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>hostPrefix</span><span class=p>:</span><span class=w> </span><span class=m>23</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>machineNetwork</span><span class=p>:</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>  </span>- <span class=nt>cidr</span><span class=p>:</span><span class=w> </span><span class=m>192.168.11.0</span><span class=l>/24</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>  </span>- <span class=nt>cidr</span><span class=p>:</span><span class=w> </span><span class=m>192.168.100.0</span><span class=l>/24</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span>- <span class=nt>cidr</span><span class=p>:</span><span class=w> </span><span class=l>192.168.11.0/24</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span>- <span class=nt>cidr</span><span class=p>:</span><span class=w> </span><span class=l>192.168.100.0/24</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=nt>platform</span><span class=p>:</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>openstack</span><span class=p>:</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>cloud</span><span class=p>:</span><span class=w> </span><span class=l>mycloud</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>machinesSubnet</span><span class=p>:</span><span class=w> </span><span class=l>8586bf1a-cc3c-4d40-bdf6-c243decc603a</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>apiVIPs</span><span class=p>:</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>    </span>- <span class=m>192.168.100.240</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span>- <span class=l>192.168.100.240</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>ingressVIPs</span><span class=p>:</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>    </span>- <span class=m>192.168.100.250</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span>- <span class=l>192.168.100.250</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>loadBalancer</span><span class=p>:</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>type</span><span class=p>:</span><span class=w> </span><span class=l>UserManaged</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=nt>featureSet</span><span class=p>:</span><span class=w> </span><span class=l>TechPreviewNoUpgrade</span><span class=w>
